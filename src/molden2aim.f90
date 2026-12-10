@@ -29,7 +29,7 @@ program Molden2AIM
  logical           :: doit, ifopen, ifcomm, ifwbo, L_ANSI
 
  character         :: fnam*150, fwfn*157, fwfx*157, fnbo*157, fmdn*164, ctmp*314
- character         :: dt*10 = "07/17/2025", ver*5 = "5.1.2"
+ character         :: dt*10 = "12/10/2026", ver*5 = "5.1.3"
  character         :: yn*1, L2U*1, stline*120
 
 !=================================================================================================================================
@@ -2993,6 +2993,9 @@ Subroutine genmdn(fmdn,inmd,isym,isys,ver,dt,ititle,nat,MaxL,lecp,iza,icore,lghs
    end do
  end if
 
+ ! required by IboView
+ if(MaxL > 4) write(inmd,"('[allow_larger_g]')")
+
  ! the blank line before [GTO] is not allowed by MOLDEN!!!
 
  ! basis functions
@@ -5888,7 +5891,7 @@ Subroutine RdProg(imod,nprog,iname,enetot,vratio,tmp1,ierr)
          if(index(tmp1,'[') /= 0 .and. index(tmp1,']') /= 0) exit Loop3
          call charl2u(tmp1)
 
-         if(index(tmp1,'_ENERGY=') /= 0) then
+         if(index(tmp1,'_ENERGY=') == 1) then
            read(tmp1(9:),*) enetot
            exit Loop3
          end if
